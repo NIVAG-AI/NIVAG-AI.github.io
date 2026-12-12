@@ -419,6 +419,163 @@
         transition-duration: 0.01ms !important;
       }
     }
+
+    
+/* NIVAG Corporate Typography Refinement */
+
+body {
+  font-size: 15px;
+  line-height: 1.65;
+}
+
+.nav-inner { min-height: 70px; }
+
+.brand {
+  font-size: 20px;
+  letter-spacing: 1.2px;
+}
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+}
+
+.brand > span:last-child { color: var(--text); }
+.brand > span:last-child span { color: var(--blue); }
+
+.nav-links { gap: 24px; }
+
+.hero {
+  padding: 88px 0 82px;
+}
+
+.hero-content { max-width: 790px; }
+
+.hero h1 {
+  max-width: 760px;
+  font-size: clamp(36px, 4.4vw, 58px);
+  font-weight: 700;
+  line-height: 1.14;
+  letter-spacing: -1.8px;
+  margin: 18px 0 20px;
+}
+
+.hero-description {
+  max-width: 650px;
+  font-size: clamp(15px, 1.2vw, 17px);
+  line-height: 1.7;
+}
+
+.hero-actions {
+  margin-top: 28px;
+  gap: 12px;
+}
+
+.button {
+  padding: 11px 18px;
+  font-size: 13px;
+}
+
+section { padding: 68px 0; }
+
+.section-heading {
+  max-width: 680px;
+  margin-bottom: 34px;
+}
+
+.section-heading h2 {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.25;
+  letter-spacing: -0.7px;
+  margin: 12px 0;
+}
+
+.section-heading p,
+.about-copy p {
+  font-size: 15px;
+}
+
+.about-grid { gap: 42px; }
+
+.vision-panel { padding: 28px; }
+
+.vision-panel h3 {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.focus-grid,
+.approach-grid { gap: 18px; }
+
+.focus-card {
+  min-height: 205px;
+  padding: 24px;
+  border-radius: 12px;
+}
+
+.card-number {
+  font-size: 11px;
+  letter-spacing: 1.6px;
+}
+
+.focus-card h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  margin: 15px 0 8px;
+}
+
+.focus-card p,
+.approach-item p {
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+.vision-statement {
+  font-size: clamp(28px, 3.4vw, 42px);
+  line-height: 1.25;
+  letter-spacing: -0.8px;
+  margin-top: 16px;
+}
+
+.approach-item { padding: 20px; }
+
+.approach-item h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.contact-panel { padding: 42px 28px; }
+
+.contact-panel h2 {
+  font-size: clamp(25px, 3vw, 32px);
+  line-height: 1.25;
+}
+
+.contact-panel p { font-size: 15px; }
+
+footer {
+  padding: 26px 0;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .nav-links { gap: 14px; }
+
+  .hero { padding: 64px 0 60px; }
+
+  .hero h1 {
+    font-size: clamp(32px, 8vw, 40px);
+    line-height: 1.16;
+    letter-spacing: -1px;
+  }
+
+  .hero-description { font-size: 15px; }
+
+  section { padding: 52px 0; }
+
+  .contact-panel { padding: 32px 20px; }
+}
+
   </style>
 </head>
 
