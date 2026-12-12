@@ -1,0 +1,675 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>NIVAG AI Technologies | Building Intelligent Solutions</title>
+
+  <meta name="description" content="NIVAG AI Technologies explores and develops practical AI systems, intelligent automation, education technology and physical intelligence solutions.">
+
+  <meta name="theme-color" content="#080d19">
+
+  <style>
+    :root {
+      --bg: #080d19;
+      --surface: #101a2b;
+      --surface-light: #142239;
+      --border: rgba(148, 174, 207, 0.16);
+      --text: #f5f8ff;
+      --muted: #a0b0c6;
+      --blue: #47c8f5;
+      --purple: #9380ff;
+      --max-width: 1160px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 90px;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system,
+        BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.7;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(90%, var(--max-width));
+      margin-inline: auto;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(8, 13, 25, 0.91);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      min-height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 23px;
+      font-weight: 850;
+      letter-spacing: 1.5px;
+    }
+
+    .brand-mark {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #07111e;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--blue), var(--purple));
+    }
+
+    .brand span:last-child {
+      color: var(--blue);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links a {
+      font-size: 14px;
+      color: var(--muted);
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--blue);
+    }
+
+    .nav-cta {
+      padding: 10px 17px;
+      border: 1px solid rgba(71, 200, 245, 0.55);
+      border-radius: 8px;
+      color: var(--blue) !important;
+    }
+
+    .hero {
+      position: relative;
+      padding: 125px 0 115px;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse at 80% 20%, rgba(48, 113, 190, 0.18), transparent 38%),
+        radial-gradient(ellipse at 15% 80%, rgba(110, 75, 205, 0.15), transparent 38%);
+    }
+
+    .hero-content {
+      max-width: 850px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .eyebrow {
+      color: var(--blue);
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .hero h1 {
+      font-size: clamp(43px, 7vw, 76px);
+      line-height: 1.1;
+      letter-spacing: -3px;
+      margin: 24px 0;
+      max-width: 850px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--blue), var(--purple));
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-description {
+      font-size: clamp(16px, 2vw, 19px);
+      color: var(--muted);
+      max-width: 690px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 38px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 23px;
+      border-radius: 9px;
+      font-size: 14px;
+      font-weight: 750;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .button:hover {
+      transform: translateY(-3px);
+    }
+
+    .button-primary {
+      color: #06111e;
+      background: linear-gradient(100deg, var(--blue), #83d9f5);
+    }
+
+    .button-secondary {
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    section {
+      padding: 90px 0;
+    }
+
+    .section-heading {
+      max-width: 720px;
+      margin-bottom: 42px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(30px, 4vw, 43px);
+      line-height: 1.2;
+      letter-spacing: -1px;
+      margin: 15px 0;
+    }
+
+    .section-heading p,
+    .about-copy p {
+      color: var(--muted);
+      font-size: 16px;
+    }
+
+    .about-section {
+      background: #0c1423;
+      border-block: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 55px;
+      align-items: center;
+    }
+
+    .vision-panel {
+      padding: 35px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background:
+        linear-gradient(145deg, rgba(71, 200, 245, 0.08), transparent),
+        var(--surface);
+    }
+
+    .vision-panel h3 {
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+
+    .vision-panel p {
+      color: var(--muted);
+    }
+
+    .focus-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .focus-card {
+      min-height: 230px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      background: linear-gradient(145deg, #142239, #0e1727);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .focus-card:hover {
+      transform: translateY(-5px);
+      border-color: rgba(71, 200, 245, 0.55);
+    }
+
+    .card-number {
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 850;
+      letter-spacing: 2px;
+    }
+
+    .focus-card h3 {
+      font-size: 20px;
+      margin: 20px 0 10px;
+    }
+
+    .focus-card p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .vision-section {
+      background:
+        radial-gradient(ellipse at 75% 50%, rgba(80, 83, 180, 0.13), transparent 45%),
+        #0c1423;
+      border-block: 1px solid var(--border);
+    }
+
+    .vision-statement {
+      max-width: 850px;
+      font-size: clamp(30px, 5vw, 53px);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -1.5px;
+      margin-top: 22px;
+    }
+
+    .vision-statement span {
+      color: var(--blue);
+    }
+
+    .approach-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .approach-item {
+      padding: 24px;
+      border-left: 2px solid var(--blue);
+      background: rgba(255, 255, 255, 0.025);
+    }
+
+    .approach-item h3 {
+      margin-bottom: 9px;
+    }
+
+    .approach-item p {
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .contact-panel {
+      padding: 55px 35px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: linear-gradient(120deg, #132941, #172040);
+    }
+
+    .contact-panel h2 {
+      font-size: clamp(28px, 4vw, 39px);
+      margin-bottom: 14px;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      margin: 0 auto 25px;
+      max-width: 600px;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 30px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    @media (max-width: 850px) {
+      .focus-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .approach-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-inner {
+        flex-direction: column;
+        padding: 15px 0;
+      }
+
+      .nav-links {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .nav-links a {
+        font-size: 12px;
+      }
+
+      .hero {
+        padding: 82px 0;
+      }
+
+      .hero h1 {
+        letter-spacing: -1.5px;
+      }
+
+      .focus-grid {
+        grid-template-columns: 1fr;
+      }
+
+      section {
+        padding: 65px 0;
+      }
+
+      .contact-panel {
+        padding: 38px 20px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+
+      <a class="brand" href="#" aria-label="NIVAG AI Technologies home">
+        <span class="brand-mark">N</span>
+        <span>NIVAG <span>AI</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#focus">Our Focus</a>
+        <a href="#vision">Vision</a>
+        <a href="#approach">Approach</a>
+        <a class="nav-cta" href="https://github.com/NIVAG-AI" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="container hero-content">
+
+        <div class="eyebrow">NIVAG AI Technologies</div>
+
+        <h1>
+          Engineering Intelligence.
+          <span class="gradient-text">Creating Possibilities.</span>
+        </h1>
+
+        <p class="hero-description">
+          We explore and develop practical AI-powered systems,
+          intelligent software and automation technologies
+          designed to solve meaningful real-world problems.
+        </p>
+
+        <div class="hero-actions">
+          <a class="button button-primary" href="#focus">Explore Our Focus</a>
+          <a class="button button-secondary" href="#about">Discover NIVAG</a>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="about-section" id="about">
+      <div class="container about-grid">
+
+        <div class="about-copy">
+          <div class="eyebrow">About NIVAG</div>
+
+          <div class="section-heading">
+            <h2>Technology should make complex things understandable.</h2>
+
+            <p>
+              NIVAG AI Technologies is an independent AI technology
+              initiative focused on exploring, engineering and developing
+              intelligent solutions across software, automation,
+              education and physical intelligence.
+            </p>
+          </div>
+        </div>
+
+        <div class="vision-panel">
+          <h3>Our Purpose</h3>
+          <p>
+            To make advanced technology more useful, accessible
+            and practical for people, organizations and intelligent systems.
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">What We Explore</div>
+          <h2>Our Technology Focus Areas</h2>
+          <p>
+            Exploring different dimensions of artificial intelligence
+            and developing technologies for practical applications.
+          </p>
+        </div>
+
+        <div class="focus-grid">
+
+          <article class="focus-card">
+            <div class="card-number">01 / INTELLIGENCE</div>
+            <h3>AI Intelligence Systems</h3>
+            <p>
+              Research and development of AI reasoning,
+              intelligent agents, model integration and
+              AI-powered applications.
+            </p>
+          </article>
+
+          <article class="focus-card">
+            <div class="card-number">02 / AUTOMATION</div>
+            <h3>Business Automation</h3>
+            <p>
+              Intelligent workflows, business operations
+              and automation technologies designed
+              to improve productivity.
+            </p>
+          </article>
+
+          <article class="focus-card">
+            <div class="card-number">03 / EDUCATION</div>
+            <h3>AI Education Technology</h3>
+            <p>
+              AI-assisted learning, knowledge systems,
+              educational tools and intelligent
+              examination preparation.
+            </p>
+          </article>
+
+          <article class="focus-card">
+            <div class="card-number">04 / DEVELOPMENT</div>
+            <h3>Developer Technology</h3>
+            <p>
+              Software engineering tools, development
+              workflows, testing and intelligent
+              developer productivity solutions.
+            </p>
+          </article>
+
+          <article class="focus-card">
+            <div class="card-number">05 / PHYSICAL WORLD</div>
+            <h3>Physical Intelligence</h3>
+            <p>
+              Exploring ways to make the physical world
+              understandable to humans and usable
+              by intelligent AI systems.
+            </p>
+          </article>
+
+          <article class="focus-card">
+            <div class="card-number">06 / INNOVATION</div>
+            <h3>Applied AI Research</h3>
+            <p>
+              Investigating emerging AI technologies
+              and evaluating their potential for
+              useful real-world applications.
+            </p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="vision-section" id="vision">
+      <div class="container">
+
+        <div class="eyebrow">Our Broader Vision</div>
+
+        <div class="vision-statement">
+          Show it.
+          <span>Ask it.</span>
+          Understand it.
+        </div>
+
+        <p class="hero-description" style="margin-top:25px;">
+          Building toward a future where the physical world
+          becomes easier for people to understand and more
+          accessible to intelligent AI systems.
+        </p>
+
+      </div>
+    </section>
+
+    <section id="approach">
+      <div class="container">
+
+        <div class="section-heading">
+          <div class="eyebrow">Engineering Principles</div>
+          <h2>How We Approach Technology</h2>
+          <p>
+            Useful technology requires more than ideas.
+            It requires thoughtful engineering and continuous evaluation.
+          </p>
+        </div>
+
+        <div class="approach-grid">
+
+          <div class="approach-item">
+            <h3>Purposeful Innovation</h3>
+            <p>
+              Focus on practical problems and meaningful
+              technology applications.
+            </p>
+          </div>
+
+          <div class="approach-item">
+            <h3>Secure Engineering</h3>
+            <p>
+              Prioritize responsible development,
+              security and careful system design.
+            </p>
+          </div>
+
+          <div class="approach-item">
+            <h3>Continuous Improvement</h3>
+            <p>
+              Evaluate, test and improve technology
+              through an engineering-driven process.
+            </p>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+
+        <div class="contact-panel">
+          <div class="eyebrow">Explore Our Work</div>
+
+          <h2>Follow the NIVAG journey.</h2>
+
+          <p>
+            Explore our public technology projects,
+            development initiatives and engineering work.
+          </p>
+
+          <a class="button button-primary"
+             href="https://github.com/NIVAG-AI"
+             target="_blank"
+             rel="noopener noreferrer">
+            Visit NIVAG on GitHub ↗
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>© 2026 NIVAG AI Technologies. All rights reserved.</span>
+      <span>Building practical AI-powered solutions.</span>
+    </div>
+  </footer>
+
+</body>
+</html>
